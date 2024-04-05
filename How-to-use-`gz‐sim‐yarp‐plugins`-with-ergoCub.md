@@ -5,15 +5,15 @@ This wiki documents how to install and use ergoCub in the Modern Gazebo (gz-sim)
 
 # Installation
 The easiest ways to setup an environment with everything we need are:
-- Install everything through a conda environment
-- Install the robotology-superbuild
+- Creating a conda environment
+- Using the robotology-superbuild
 
 ## Conda environment
 > [!WARNING]  
 > This option will be available as soon as the publishing of the `gz-sim-yarp-plugins` package is completed.
 
 ### Install a conda distribution
-If you do not have one, install a conda distribution. we suggest to use the minimal [mambaforge](https://github.com/conda-forge/miniforge#mambaforge) distribution, which uses conda-forge packages by default and installs the [mamba](https://github.com/mamba-org/mamba) command by default.
+If you do not have one, please install a conda distribution. We suggest to use the minimal [mambaforge](https://github.com/conda-forge/miniforge#mambaforge) distribution, which uses conda-forge packages by default and installs the [mamba](https://github.com/mamba-org/mamba) command by default.
 
 To install mambaforge, please follow the instructions in [install-mambaforge](https://github.com/robotology/robotology-superbuild/blob/master/doc/install-mambaforge.md) documentation.
 
@@ -31,33 +31,32 @@ Then, activate the environment we created with:
 mamba activate ergocub-gz
 ```
 
-and finally, install in it all the packages we need:
+and finally, install in it the packages we need:
 
 ```bash
 mamba install libgz-sim-yarp-plugins ergocub-software 
 ```
 
 ### Environment variables
-In order to make Modern Gazebo able to find all the resources and plugins we will use you need to set the following environment variables by executing in a terminal:
+In order to make Modern Gazebo able to find all the resources and plugins we will use, you need to export the following environment variables by executing in a terminal:
 
 ```bash
 export GZ_SIM_RESOURCE_PATH=${GZ_SIM_RESOURCE_PATH}:${CONDA_PREFIX}/share/
 export GZ_SIM_SYSTEM_PLUGIN_PATH=${GZ_SIM_SYSTEM_PLUGIN_PATH}:${CONDA_PREFIX}/lib
 ```
 
-To avoid executing these instructions in each terminal it is possible to put them in a conda activate script that will be executed every time the proper conda environment is activated. For example, we can create a file called `custom_activation.sh` with the commands above an put it under `$CONDA_PREFIX/etc/conda/activate.d` directory. For more information see the [official documentation](https://docs.conda.io/projects/conda-build/en/stable/resources/activate-scripts.html).
+To avoid executing these instructions in each terminal it is possible to put them in a conda activate script that will be executed every time the proper conda environment is activated. For example, we can create a file called `custom_activation.sh` with the commands listed above and put it under `$CONDA_PREFIX/etc/conda/activate.d` directory. For more information see the [official documentation](https://docs.conda.io/projects/conda-build/en/stable/resources/activate-scripts.html).
 
 ## Installation via robotology-superbuild
-Since robotology-superbuild is a meta repository that is able to download and compile a plethora of software from the robotology organization, we have to set up what software we need by enabling the appropriate options. We need to enable the `ROBOTOLOGY_ENABLE_CORE` profile with `ROBOTOLOGY_USES_GZ` option and disable the `ROBOTOLOGY_USES_GAZEBO` one.
+[robotology-superbuild](https://github.com/robotology/robotology-superbuild/tree/master) is a meta repository that is able to download and compile a plethora of software from the [robotology](https://github.com/robotology) organization, we have to set up what softwares we need by enabling the appropriate options. In particular, we need to enable the `ROBOTOLOGY_ENABLE_CORE` profile with `ROBOTOLOGY_USES_GZ` option and disable the `ROBOTOLOGY_USES_GAZEBO` one.
 
 Follow the [source installation guide](https://github.com/robotology/robotology-superbuild/tree/master?tab=readme-ov-file#source-installation) to install the required software. 
 
-
 # World creation
 
-In Modern Gazebo the preferred way to initialize the simulator is by providing a **World**: an SDF file that contains everything we need to simulate in our scenario.
+In Modern Gazebo the preferred way to initialize the simulator is by providing a **World**: an SDF file that contains everything we need to simulate our scenario.
 
-In a directory of your choice create a file called `ergocub-world.sdf` and fill it by copy-pasting the following content:
+In a directory of your choice, create a file called `ergocub-world.sdf` and fill it by copy-pasting the following content:
 
 ```xml
 <?xml version="1.0"?>
