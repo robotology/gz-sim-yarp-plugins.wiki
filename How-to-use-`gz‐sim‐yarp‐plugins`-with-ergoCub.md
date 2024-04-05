@@ -5,9 +5,10 @@ This wiki documents how to install and use ergoCub in the Modern Gazebo (gz-sim)
 
 # Installation
 The easiest ways to setup an environment with everything we need are:
-- Creating a conda environment
 - Using the robotology-superbuild
+- ~Creating a conda environment~ **(Supported SOON)**
 
+<!--
 ## Conda environment
 > [!WARNING]  
 > This option will be available as soon as the publishing of the `gz-sim-yarp-plugins` package is completed.
@@ -46,7 +47,7 @@ export GZ_SIM_SYSTEM_PLUGIN_PATH=${GZ_SIM_SYSTEM_PLUGIN_PATH}:${CONDA_PREFIX}/li
 ```
 
 To avoid executing these instructions in each terminal it is possible to put them in a conda activate script that will be executed every time the proper conda environment is activated. For example, we can create a file called `custom_activation.sh` with the commands listed above and put it under `$CONDA_PREFIX/etc/conda/activate.d` directory. For more information see the [official documentation](https://docs.conda.io/projects/conda-build/en/stable/resources/activate-scripts.html).
-
+-->
 ## Installation via robotology-superbuild
 [robotology-superbuild](https://github.com/robotology/robotology-superbuild/tree/master) is a meta repository that is able to download and compile a plethora of software from the [robotology](https://github.com/robotology) organization, we have to set up what softwares we need by enabling the appropriate options. In particular, we need to enable the `ROBOTOLOGY_ENABLE_CORE` profile with `ROBOTOLOGY_USES_GZ` option and disable the `ROBOTOLOGY_USES_GAZEBO` one.
 
