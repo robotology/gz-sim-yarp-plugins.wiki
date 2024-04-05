@@ -1,0 +1,156 @@
+This wiki documents how to install and use ergoCub in the Modern Gazebo (gz-sim) simulator through `gz-sim-yarp-plugins`.
+
+> [!NOTE]  
+> For the time being this guide will provide operative instructions only for **Linux** distributions; instructions will also be provided for Windows and macOS in the future.
+
+# Installation
+The easiest ways to setup an environment with everything we need are:
+- Install everything through a conda environment
+- Install the robotology-superbuild
+
+## Conda environment
+> [!WARNING]  
+> This option will be available as soon as the publishing of the `gz-sim-yarp-plugins` package is completed.
+
+### Install a conda distribution
+If you do not have one, install a conda distribution. we suggest to use the minimal [mambaforge](https://github.com/conda-forge/miniforge#mambaforge) distribution, which uses conda-forge packages by default and installs the [mamba](https://github.com/mamba-org/mamba) command by default.
+
+To install mambaforge, please follow the instructions in [install-mambaforge](https://github.com/robotology/robotology-superbuild/blob/master/doc/install-mambaforge.md) documentation.
+
+### Create an environment
+
+Then create the following environment with all the packages needed:
+
+```bash
+mamba create -c conda-forge -c robotology -n ergocub-gz
+```
+
+Then, activate the environment we created with:
+
+```bash
+mamba activate ergocub-gz
+```
+
+and finally, install in it all the packages we need:
+
+```bash
+mamba install libgz-sim-yarp-plugins ergocub-software 
+```
+
+### Environment variables
+In order to make Modern Gazebo able to find all the resources and plugins we will use you need to set the following environment variables by executing in a terminal:
+
+```bash
+export GZ_SIM_RESOURCE_PATH=${GZ_SIM_RESOURCE_PATH}:${CONDA_PREFIX}/share/
+export GZ_SIM_SYSTEM_PLUGIN_PATH=${GZ_SIM_SYSTEM_PLUGIN_PATH}:${CONDA_PREFIX}/lib
+```
+
+To avoid executing these instructions in each terminal it is possible to put them in a conda activate script that will be executed every time the proper conda environment is activated. For example, we can create a file called `custom_activation.sh` with the commands above an put it under `$CONDA_PREFIX/etc/conda/activate.d` directory. For more information see the [official documentation](https://docs.conda.io/projects/conda-build/en/stable/resources/activate-scripts.html).
+
+## Installation via robotology-superbuild
+Since robotology-superbuild is a meta repository that is able to download and compile a plethora of software from the robotology organization, we have to set up what software we need by enabling the appropriate options. We need to enable the `ROBOTOLOGY_ENABLE_CORE` profile with `ROBOTOLOGY_USES_GZ` option and disable the `ROBOTOLOGY_USES_GAZEBO` one.
+
+Follow the [source installation guide](https://github.com/robotology/robotology-superbuild/tree/master?tab=readme-ov-file#source-installation) to install the required software. 
+
+
+# World creation
+
+In Modern Gazebo the preferred way to initialize the simulator is by providing a **World**: an SDF file that contains everything we need to simulate in our scenario.
+
+In a directory of your choice create a file called `ergocub-world.sdf` and fill it by copy-pasting the following content:
+
+```xml
+<?xml version="1.0"?>
+
+<sdf version="1.11">
+    <world name="tutorial_controlboard">
+        <physics name="1ms" type="ignored">
+            <max_step_size>0.001</max_step_size>
+            <real_time_factor>1.0</real_time_factor>
+        </physics>
+        <plugin
+            filename="gz-sim-physics-system"
+            name="gz::sim::systems::Physics">
+        </plugin>
+        <plugin
+            filename="gz-sim-user-commands-system"
+            name="gz::sim::systems::UserCommands">
+        </plugin>
+        <plugin
+            filename="gz-sim-sensors-system"
+            name="gz::sim::systems::Sensors">
+        </plugin>
+        <plugin
+            filename="gz-sim-scene-broadcaster-system"
+            name="gz::sim::systems::SceneBroadcaster">
+        </plugin>
+        <plugin
+            filename="gz-sim-contact-system"
+            name="gz::sim::systems::Contact">
+        </plugin>
+
+        <!-- YARP CLOCK -->
+        <plugin
+            filename="gz-sim-yarp-clock-system"
+            name="gzyarp::Clock">
+        </plugin>
+
+        <light type="directional" name="sun">
+            <cast_shadows>true</cast_shadows>
+            <pose>0 0 10 0 0 0</pose>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+            <specular>0.2 0.2 0.2 1</specular>
+            <attenuation>
+                <range>1000</range>
+                <constant>0.9</constant>
+                <linear>0.01</linear>
+                <quadratic>0.001</quadratic>
+            </attenuation>
+            <direction>-0.5 0.1 -0.9</direction>
+        </light>
+
+        <model name="ground_plane">
+            <static>true</static>
+            <link name="link">
+                <collision name="collision">
+                    <geometry>
+                        <plane>
+                            <normal>0 0 1</normal>
+                            <size>100 100</size>
+                        </plane>
+                    </geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry>
+                        <plane>
+                            <normal>0 0 1</normal>
+                            <size>100 100</size>
+                        </plane>
+                    </geometry>
+                    <material>
+                        <ambient>0.8 0.8 0.8 1</ambient>
+                        <diffuse>0.8 0.8 0.8 1</diffuse>
+                        <specular>0.8 0.8 0.8 1</specular>
+                    </material>
+                </visual>
+            </link>
+        </model>
+
+        <include>
+            <uri>model://ergoCub/robots/ergoCubGazeboV1_1</uri>
+        </include>
+
+    </world>
+</sdf> 
+```
+
+# Run the simulation
+To run the simulation, open a terminal, navigate to the folder containing the world file (otherwise prefix the world filename with the path to it) and execute the following command:
+
+```bash
+gz sim ergocub-world.sdf
+```
+
+The simulator should open in a paused state with ergoCub in place. To start the simulation just click on the play button on the bottom left.
+
+![image](https://github.com/robotology/gz-sim-yarp-plugins/assets/57228872/50b24661-5885-4314-be6e-2827d45e6908)
