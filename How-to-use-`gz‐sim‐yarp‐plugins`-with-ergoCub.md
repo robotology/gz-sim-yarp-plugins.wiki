@@ -153,3 +153,28 @@ gz sim ergocub-world.sdf
 The simulator should open in a paused state with ergoCub in place. To start the simulation just click on the play button on the bottom left.
 
 ![image](https://github.com/robotology/gz-sim-yarp-plugins/assets/57228872/50b24661-5885-4314-be6e-2827d45e6908)
+
+## Gazebo + YARP = ❤️ 
+Things get interesting when `gz-sim-yarp-plugins` are used to connect the Gazebo simulation via to YARP devices able to interact with it.
+
+For example, one could use [yarpmotorgui](https://yarp.it/latest//group__yarpmotorgui.html) to control the robot joints.
+
+To do this, we need three terminals:
+1. In the first one, start a `yarp server` by executing:
+```bash
+yarp server
+```
+2. In the second terminal, launch the simulator by executing:
+```bash
+gz sim ergocub-world.sdf
+```
+and start the simulation;
+3. In the third one launch the `yarpmotorgui` by executing:
+```bash
+yarpmotorgui --robot ergocubSim
+```
+
+Then click Ok on the panel asking which robot parts to control and finally you should be able to control each joint of the ergoCub robot:
+![image](https://github.com/robotology/gz-sim-yarp-plugins/assets/57228872/9247b83f-9333-4e44-bc5b-f65cbe592d89)
+
+
