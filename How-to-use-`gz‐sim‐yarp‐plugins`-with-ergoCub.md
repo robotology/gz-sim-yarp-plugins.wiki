@@ -3,6 +3,8 @@ This wiki documents how to install and use ergoCub in the Modern Gazebo (gz-sim)
 > [!NOTE]  
 > For the time being this guide will provide operative instructions only for **Linux** distributions; instructions will also be provided for Windows and macOS in the future.
 
+Note that some features of the ergocub model (mainly the depth sensors and the hands) are not supported, see https://github.com/robotology/gz-sim-yarp-plugins/issues/137 for more details.
+
 # Installation
 The easiest ways to setup an environment with everything we need are:
 - Using the robotology-superbuild
