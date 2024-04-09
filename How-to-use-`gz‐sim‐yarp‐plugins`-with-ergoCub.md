@@ -8,9 +8,12 @@ Note that some features of the ergocub model (mainly the depth sensors and the h
 # Installation
 The easiest ways to setup an environment with everything we need are:
 - Using the robotology-superbuild
-- Creating a conda environment
+- ~Creating a conda environment~ **(Supported SOON)**
 
+<!--
 ## Conda environment
+> [!WARNING]  
+> This option will be available as soon as the publishing of the `gz-sim-yarp-plugins` package is completed.
 
 ### Install a conda distribution
 If you do not have one, please install a conda distribution. We suggest to use the minimal [mambaforge](https://github.com/conda-forge/miniforge#mambaforge) distribution, which uses conda-forge packages by default and installs the [mamba](https://github.com/mamba-org/mamba) command by default.
@@ -19,10 +22,10 @@ To install mambaforge, please follow the instructions in [install-mambaforge](ht
 
 ### Create an environment
 
-Create a conda environment with:
+Then create the following environment with all the packages needed:
 
 ```bash
-mamba create -n ergocub-gz
+mamba create -c conda-forge -c robotology -n ergocub-gz
 ```
 
 Then, activate the environment we created with:
@@ -34,7 +37,7 @@ mamba activate ergocub-gz
 and finally, install in it the packages we need:
 
 ```bash
-mamba install -c conda-forge -c robotology libgz-sim-yarp-plugins ergocub-software 
+mamba install libgz-sim-yarp-plugins ergocub-software 
 ```
 
 ### Environment variables
@@ -46,6 +49,7 @@ export GZ_SIM_SYSTEM_PLUGIN_PATH=${GZ_SIM_SYSTEM_PLUGIN_PATH}:${CONDA_PREFIX}/li
 ```
 
 To avoid executing these instructions in each terminal it is possible to put them in a conda activate script that will be executed every time the proper conda environment is activated. For example, we can create a file called `custom_activation.sh` with the commands listed above and put it under `$CONDA_PREFIX/etc/conda/activate.d` directory. For more information see the [official documentation](https://docs.conda.io/projects/conda-build/en/stable/resources/activate-scripts.html).
+-->
 
 ## Installation via robotology-superbuild
 [robotology-superbuild](https://github.com/robotology/robotology-superbuild/tree/master) is a meta repository that is able to download and compile a plethora of software from the [robotology](https://github.com/robotology) organization. 
