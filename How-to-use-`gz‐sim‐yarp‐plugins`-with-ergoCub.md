@@ -8,12 +8,9 @@ Note that some features of the ergocub model (mainly the depth sensors and the h
 # Installation
 The easiest ways to setup an environment with everything we need are:
 - Using the robotology-superbuild
-- ~Creating a conda environment~ **(Supported SOON)**
+- Creating a conda environment
 
-<!--
 ## Conda environment
-> [!WARNING]  
-> This option will be available as soon as the publishing of the `gz-sim-yarp-plugins` package is completed.
 
 ### Install a conda distribution
 If you do not have one, please install a conda distribution. We suggest to use the minimal [mambaforge](https://github.com/conda-forge/miniforge#mambaforge) distribution, which uses conda-forge packages by default and installs the [mamba](https://github.com/mamba-org/mamba) command by default.
@@ -40,6 +37,7 @@ and finally, install in it the packages we need:
 mamba install libgz-sim-yarp-plugins ergocub-software 
 ```
 
+<!--
 ### Environment variables
 In order to make Modern Gazebo able to find all the resources and plugins we will use, you need to export the following environment variables by executing in a terminal:
 
